@@ -1,0 +1,44 @@
+1. Difference between @DataProvider and @Parameters:
+@DataProvider:
+==>Used to run the same test method with multiple sets of data
+==>Data comes from a Java method
+==>Test method executes multiple times
+==>Supports multiple rows and columns
+==>Data-driven testing
+==>Supported parallel execution
+@Parameters:
+==>Used to pass single or limited values to a test
+==>Data comes from testng.xml
+==>Test method executes only once
+==>Supports single values or small sets
+==>Configuration / environment values
+
+2. Write a program to group Sanity,Regression,EndtoEnd and Set the priority for all Test
+import org.testng.annotations.Test;
+public class TestGroupingExample {
+
+    @Test(groups = {"Sanity"}, priority = 1)
+    public void loginTest() {
+        System.out.println("Sanity Test - Login");
+    }
+
+    @Test(groups = {"Regression"}, priority = 2)
+    public void addToCartTest() {
+        System.out.println("Regression Test - Add to Cart");
+    }
+
+    @Test(groups = {"Regression"}, priority = 3)
+    public void checkoutTest() {
+        System.out.println("Regression Test - Checkout");
+    }
+
+    @Test(groups = {"EndToEnd"}, priority = 4)
+    public void placeOrderTest() {
+        System.out.println("EndToEnd Test - Place Order");
+    }
+
+    @Test(groups = {"Sanity", "Regression"}, priority = 5)
+    public void logoutTest() {
+        System.out.println("Sanity & Regression Test - Logout");
+    }
+}
